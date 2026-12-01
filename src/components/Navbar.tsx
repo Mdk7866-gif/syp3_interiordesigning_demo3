@@ -45,8 +45,11 @@ export default function Navbar() {
           aria-expanded={isOpen}
           onClick={() => setIsOpen((open) => !open)}
         >
-          <span />
-          <span />
+          <span className="menu-lines" aria-hidden="true">
+            <span />
+            <span />
+          </span>
+          <span className="menu-label" aria-hidden="true">{isOpen ? "Close" : "Menu"}</span>
         </button>
 
         <nav

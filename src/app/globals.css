@@ -125,7 +125,7 @@ button {
 
 .primary-nav {
   position: absolute;
-  top: 100%;
+  top: calc(100% + 1px);
   right: 0;
   left: 0;
   display: flex;
@@ -143,9 +143,10 @@ button {
 
 .primary-nav.is-open {
   visibility: visible;
-  padding-top: 10px;
-  padding-bottom: 19px;
-  border-color: var(--line);
+  padding: 10px 20px 19px;
+  border: 1px solid var(--line);
+  border-radius: 0 0 10px 10px;
+  box-shadow: 0 12px 24px rgba(41, 52, 47, 0.12);
   opacity: 1;
   pointer-events: auto;
   transform: translateY(0);
@@ -189,33 +190,48 @@ button {
 
 .menu-toggle {
   display: flex;
-  width: 46px;
+  min-width: 94px;
   height: 46px;
   flex-shrink: 0;
-  flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 6px;
-  border: 1px solid var(--line);
-  border-radius: 50%;
-  background: transparent;
-  color: var(--ink);
+  gap: 10px;
+  padding: 0 13px;
+  border: 1px solid var(--ink);
+  border-radius: 999px;
+  background: var(--ink);
+  color: var(--white);
   cursor: pointer;
+  box-shadow: 0 3px 10px rgba(41, 52, 47, 0.16);
 }
 
-.menu-toggle span {
+.menu-lines {
+  display: flex;
+  width: 18px;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.menu-lines > span {
   display: block;
-  width: 16px;
-  height: 1px;
+  width: 18px;
+  height: 2px;
+  border-radius: 2px;
   background: currentColor;
   transition: transform 160ms ease;
 }
 
-.menu-toggle.is-open span:first-child {
+.menu-label {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+
+.menu-toggle.is-open .menu-lines > span:first-child {
   transform: translateY(3.5px) rotate(45deg);
 }
 
-.menu-toggle.is-open span:last-child {
+.menu-toggle.is-open .menu-lines > span:last-child {
   transform: translateY(-3.5px) rotate(-45deg);
 }
 
@@ -835,6 +851,40 @@ button {
   width: 17px;
   height: 17px;
   margin-left: 2px;
+}
+
+.thumbnail-video-label {
+  position: absolute;
+  z-index: 1;
+  bottom: 10px;
+  left: 10px;
+  padding: 5px 8px;
+  background: rgba(245, 243, 237, 0.92);
+  color: var(--ink);
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.testimonial-thumbnail {
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  text-align: left;
+}
+
+.testimonial-thumbnail:hover .thumbnail-play {
+  background: var(--rust);
+  transform: translate(-50%, -50%) scale(1.08);
 }
 
 .testimonial-card-copy {
@@ -1882,6 +1932,23 @@ button {
 @media (max-width: 639px) {
   .nav-inner {
     width: calc(100% - 20px);
+    gap: 8px;
+  }
+
+  .menu-toggle {
+    min-width: 78px;
+    height: 42px;
+    gap: 8px;
+    padding: 0 10px;
+  }
+
+  .menu-lines,
+  .menu-lines > span {
+    width: 16px;
+  }
+
+  .menu-label {
+    font-size: 10px;
   }
 
   .page-shell,
@@ -1937,6 +2004,11 @@ button {
 
   .site-footer {
     padding: 36px 10px 116px;
+  }
+
+  .primary-nav.is-open {
+    padding-right: 14px;
+    padding-left: 14px;
   }
 
   .portfolio-jumps {
@@ -2079,5 +2151,83 @@ button {
 
   .project-card-copy p {
     font-size: 11px;
+  }
+}
+
+.video-modal-backdrop {
+  position: fixed;
+  z-index: 200;
+  inset: 0;
+  display: grid;
+  padding: 20px;
+  place-items: center;
+  background: rgba(24, 31, 27, 0.68);
+  backdrop-filter: blur(5px);
+}
+
+.video-modal {
+  position: relative;
+  width: min(100%, 480px);
+  padding: clamp(26px, 6vw, 42px);
+  border: 1px solid var(--line);
+  background: var(--paper);
+  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.24);
+}
+
+.video-modal h2 {
+  margin: 18px 36px 0 0;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(30px, 6vw, 42px);
+  font-weight: 400;
+  letter-spacing: -0.04em;
+  line-height: 1.08;
+}
+
+.video-modal > p:last-child {
+  margin: 15px 0 0;
+  color: var(--ink-soft);
+  font-size: 14px;
+  line-height: 1.75;
+}
+
+.video-modal-close {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  display: grid;
+  width: 38px;
+  height: 38px;
+  place-items: center;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: var(--white);
+  color: var(--ink);
+  cursor: pointer;
+  font-size: 26px;
+  line-height: 1;
+}
+
+@media (max-width: 359px) {
+  .brand-mark {
+    width: 36px;
+    height: 36px;
+  }
+
+  .brand-link {
+    gap: 7px;
+  }
+
+  .brand-name {
+    font-size: 16px;
+  }
+
+  .brand-descriptor {
+    font-size: 8px;
+  }
+
+  .menu-toggle {
+    min-width: 74px;
+    gap: 7px;
+    padding: 0 8px;
   }
 }

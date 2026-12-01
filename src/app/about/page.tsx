@@ -31,15 +31,15 @@ export default function AboutPage() {
         </div>
         <figure className="story-photo">
           <Image
-            alt="Studio table with stone, timber and fabric samples"
-            height={1060}
+            alt="Interior detail from a bungalow project in Morbi"
+            height={1026}
             sizes="(max-width: 760px) 100vw, 38vw"
-            src="/images/about/studio.webp"
+            src="/images/projects/bungalow-at-morbi/02.webp"
             width={1600}
           />
           <figcaption>
-            <span>{studio.founded}</span>
-            <p>Ahmedabad, India</p>
+            <span>Project reference</span>
+            <p>Bungalow at Morbi</p>
           </figcaption>
         </figure>
       </section>

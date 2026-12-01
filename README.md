@@ -14,10 +14,10 @@ That URL is the last production deployment. This GitHub branch is the current so
 - `/projects/[slug]` — Project galleries, with 3–5 photographs each
 - `/services` — Five services and a four-step process
 - `/about` — Studio story, highlighted founder Neel Vora, and four team members
-- `/testimonials` — Ten client-story stills; no videos play on the page
+- `/testimonials` — Ten video-style stills; selecting one opens a notice that demo videos are unavailable
 - `/awards` — Nine award images, grouped by year
 
-Services, About, Testimonials, Awards and project pages use the same panel, card and colour system as the Projects page.
+Services, About, Testimonials, Awards and project pages use the same panel, card and colour system as the Projects page. The mobile navigation has a labeled menu control; testimonial thumbnails open a demo-video notice (no videos are provided).
 
 ## Credits and contact
 
@@ -33,7 +33,7 @@ Call and WhatsApp use `+91 85112 74216`, set in `src/data/site.ts`. Footer Insta
 - `public/images/about/` — Generated portraits and studio image
 - `public/images/awards/`, `public/images/testimonials/` — Local WebP reference images
 - `src/app/` — Routes, layout, favicon and global styles
-- `src/components/` — Navigation, footer, contact buttons and page components
+- `src/components/` — Navigation, footer, contact buttons, testimonial gallery and page components
 - `src/components/social_media_icon/` — Instagram, Facebook and LinkedIn marks
 - `src/data/site.ts` — Studio, contact, navigation, social URLs, services, team and awards
 - `src/data/projects.ts` — Project groups, facts, source links and images
