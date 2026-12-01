@@ -6,7 +6,7 @@ Responsive Next.js concept site for a fictional Ahmedabad interior design studio
 
 [https://syp3-interiordesigning-demo3.vercel.app](https://syp3-interiordesigning-demo3.vercel.app)
 
-That URL is the last production deployment. This GitHub branch is the current source; it includes later UI changes that are not on the live site until the next deploy.
+This Vercel project is connected to GitHub. Commits pushed to the `main` branch trigger production deployments.
 
 ## Pages
 
