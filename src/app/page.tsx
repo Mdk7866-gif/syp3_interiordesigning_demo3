@@ -1,69 +1,132 @@
+import type { Metadata } from "next";
 import Image from "next/image";
+import Link from "next/link";
+import { departments, projects } from "@/data/projects";
 
-export default function Home() {
+export const metadata: Metadata = {
+  title: "Projects | Form & Field",
+  description:
+    "A reference portfolio of architecture, interior and cultural projects for the Form & Field studio demo.",
+};
+
+export default function HomePage() {
+  const featured = projects.find((project) => project.slug === "the-storeys-apartment") ?? projects[0];
+  const featuredImage = featured.images[0];
+
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
+    <main className="home-page">
+      <section className="home-hero projects-hero" aria-labelledby="projects-title">
+        <div className="home-copy">
+          <p className="eyebrow"><span className="eyebrow-mark" />Projects</p>
+          <h1 id="projects-title">Selected <em>projects.</em></h1>
+          <p className="home-lede">
+            Architecture, interiors and cultural spaces — organized by project type.
           </p>
+          <div className="home-actions">
+            <a className="button button-dark" href="#architecture">
+              Browse projects <span aria-hidden="true">↓</span>
+            </a>
+          </div>
+          <div className="home-location">
+            <span className="location-dot" />
+            <span>{projects.length} projects across three disciplines</span>
+          </div>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
-    </div>
+
+        <Link className="projects-hero-media" href={`/projects/${featured.slug}`}>
+          <Image
+            alt={featuredImage.alt}
+            className="projects-hero-image"
+            height={featuredImage.height}
+            priority
+            sizes="(max-width: 760px) 100vw, 52vw"
+            src={featuredImage.src}
+            width={featuredImage.width}
+          />
+          <span className="home-art-caption">
+            <span>{featured.department}</span>
+            <span>{featured.title}</span>
+          </span>
+        </Link>
+      </section>
+
+      <div className="page-shell projects-shell">
+        <nav className="portfolio-jumps" aria-label="Project departments">
+          {departments.map((department) => (
+            <a href={`#${department.id}`} key={department.id}>
+              {department.label}
+            </a>
+          ))}
+        </nav>
+
+        {departments.map((department) => {
+          const departmentProjects = projects.filter(
+            (project) => project.department === department.label,
+          );
+          const categories = [...new Set(departmentProjects.map((project) => project.category))];
+
+          return (
+            <section
+              aria-labelledby={`${department.id}-title`}
+              className="portfolio-section"
+              id={department.id}
+              key={department.id}
+            >
+              <div className="section-heading-row">
+                <div>
+                  <p className="eyebrow"><span className="eyebrow-mark" />{department.label}</p>
+                  <h2 id={`${department.id}-title`}>{department.title}</h2>
+                </div>
+                <p className="section-side-note">
+                  {department.intro} {departmentProjects.length} projects in this selection.
+                </p>
+              </div>
+
+              {categories.map((category) => {
+                const categoryProjects = departmentProjects.filter(
+                  (project) => project.category === category,
+                );
+                return (
+                  <div className="category-block" key={category}>
+                    <div className="category-heading">
+                      <h3>{category}</h3>
+                      <span>{categoryProjects.length} projects</span>
+                    </div>
+                    <div className="project-grid">
+                      {categoryProjects.map((project) => {
+                        const image = project.images[0];
+                        return (
+                          <article className="project-card" key={project.slug}>
+                            <Link href={`/projects/${project.slug}`}>
+                              <div className="project-card-media">
+                                <Image
+                                  alt={image.alt}
+                                  className="project-card-image"
+                                  fill
+                                  sizes="(max-width: 640px) 100vw, (max-width: 1000px) 50vw, 33vw"
+                                  src={image.src}
+                                />
+                                <span className="project-image-count">
+                                  {project.images.length} photographs
+                                </span>
+                              </div>
+                              <div className="project-card-copy">
+                                <h4>{project.title}</h4>
+                                <p>{project.location}</p>
+                              </div>
+                            </Link>
+                          </article>
+                        );
+                      })}
+                    </div>
+                  </div>
+                );
+              })}
+            </section>
+          );
+        })}
+
+      </div>
+    </main>
   );
 }
