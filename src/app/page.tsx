@@ -33,7 +33,7 @@ export default function HomePage() {
           </div>
         </div>
 
-        <Link className="projects-hero-media" href={`/projects/${featured.slug}`}>
+        <Link className="projects-hero-media" data-project={featured.slug} href={`/projects/${featured.slug}`}>
           <Image
             alt={featuredImage.alt}
             className="projects-hero-image"
@@ -43,6 +43,7 @@ export default function HomePage() {
             src={featuredImage.src}
             width={featuredImage.width}
           />
+          <span className="just-viewed-label">Just viewed</span>
           <span className="home-art-caption">
             <span>{featured.department}</span>
             <span>{featured.title}</span>
@@ -96,7 +97,7 @@ export default function HomePage() {
                       {categoryProjects.map((project) => {
                         const image = project.images[0];
                         return (
-                          <article className="project-card" key={project.slug}>
+                          <article className="project-card" data-project={project.slug} key={project.slug}>
                             <Link href={`/projects/${project.slug}`}>
                               <div className="project-card-media">
                                 <Image
@@ -113,6 +114,7 @@ export default function HomePage() {
                               <div className="project-card-copy">
                                 <h4>{project.title}</h4>
                                 <p>{project.location}</p>
+                                <span className="just-viewed-label">Just viewed</span>
                               </div>
                             </Link>
                           </article>

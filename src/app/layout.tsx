@@ -3,6 +3,7 @@ import { Geist } from "next/font/google";
 import ContactButtons from "@/components/ContactButtons";
 import Footer from "@/components/Footer";
 import Navbar from "@/components/Navbar";
+import ScrollMemory from "@/components/ScrollMemory";
 import "./globals.css";
 
 const geist = Geist({
@@ -19,12 +20,21 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={geist.variable}>
+    <html lang="en" className={geist.variable} data-scroll-behavior="smooth">
       <body>
+        <script
+          dangerouslySetInnerHTML={{
+            __html:
+              "try{history.scrollRestoration='manual'}catch(e){}" +
+              "if(window.navigation)navigation.addEventListener('navigate',function(event){if(event.navigationType==='traverse'){window.__ffRestore=1;window.__ffLeavePath=location.pathname;window.__ffLeaveScroll=window.scrollY}});" +
+              "addEventListener('popstate',function(){window.__ffRestore=1});",
+          }}
+        />
         <Navbar />
         <div className="site-main">{children}</div>
         <Footer />
         <ContactButtons />
+        <ScrollMemory />
       </body>
     </html>
   );

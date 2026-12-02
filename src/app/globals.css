@@ -1285,10 +1285,41 @@ button {
 }
 
 .project-card {
+  position: relative;
   min-width: 0;
   border: 1px solid var(--line);
   background: var(--white);
   transition: transform 180ms ease, box-shadow 180ms ease;
+}
+
+.just-viewed-label {
+  display: none;
+  position: absolute;
+  z-index: 2;
+  top: 12px;
+  left: 12px;
+  padding: 5px 8px;
+  background: var(--paper);
+  color: var(--rust);
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.project-card[data-just-viewed="true"],
+.projects-hero-media[data-just-viewed="true"] {
+  box-shadow: 0 0 0 2px var(--rust), 0 0 0 7px rgba(180, 109, 78, 0.16);
+}
+
+.project-card[data-just-viewed="true"] .just-viewed-label,
+.projects-hero-media[data-just-viewed="true"] .just-viewed-label {
+  display: block;
+  animation: cue-in 180ms ease;
+}
+
+@keyframes cue-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
 }
 
 .project-card:hover {

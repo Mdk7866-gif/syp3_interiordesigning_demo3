@@ -35,14 +35,12 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
     : project.department === "Cultural Complexes"
       ? "tone-slate"
       : "tone-sage";
-  const backHref = project.department === "Cultural Complexes"
-    ? "/#cultural-complexes"
-    : `/#${project.department.toLowerCase()}`;
-
   return (
     <main className="page-shell project-detail">
       <p className="project-back">
-        <Link href={backHref}>← All projects</Link>
+        <Link data-restore-scroll href="/" scroll={false}>
+          ← All projects
+        </Link>
       </p>
 
       <header className={`project-detail-header ${tone}`}>
