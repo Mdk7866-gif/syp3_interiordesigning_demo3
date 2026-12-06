@@ -38,6 +38,10 @@ Call and WhatsApp use `+91 85112 74216`, set in `src/data/site.ts`. Footer Insta
 - `src/data/site.ts` — Studio, contact, navigation, social URLs, services, team and awards
 - `src/data/projects.ts` — Project groups, facts, source links and images
 
+## Image delivery
+
+All 131 WebP files in `public/` were re-encoded, reducing their combined size from about 18.49 MB to 4.43 MB (roughly 76% smaller); dimensions are preserved. Five already-efficient files did not individually reach 75% reduction. The low quality settings may visibly reduce image quality; original files were replaced and are not backed up in the repository. `next.config.ts` sets `images.unoptimized: true` so files are served directly rather than using Vercel's image-optimization quota.
+
 ## Run and verify
 
 ```bash
